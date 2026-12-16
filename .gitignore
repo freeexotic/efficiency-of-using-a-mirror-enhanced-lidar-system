@@ -1,24 +1,35 @@
-# Build artifacts
+# LaTeX build files
 *.aux
-*.log
-*.out
-*.toc
+*.abs
 *.bbl
 *.blg
-*.bcf
-*.run.xml
-*.synctex.gz
-*.fls
+*.brf
 *.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
 *.xdv
-*.pdf
+*.xmpi
+*.xmpdata
 
+# Собранный PDF (собирается в Actions и хранится в артефактах)
+main.pdf
+
+# Выход сборки
 /build/
-example/build/*
-dist/
 
 # OS / editor
 .DS_Store
+Thumbs.db
 *.swp
 *~
 .idea/
