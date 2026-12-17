@@ -56,11 +56,27 @@ jobs:
           tectonic -o .ci-fontcheck .ci-fontcheck/fontcheck.tex
 
       - name: Build article
-        run: mkdir -p build && tectonic -o build main.tex
+        run: mkdir -p build && tectonic -o build article.tex
+
+      - name: Build example
+        if: always() && steps.fonts.outcome == 'success'
+        working-directory: example
+        run: |
+          rm -f misisarticle.cls
+          cp ../misisarticle.cls misisarticle.cls
+          mkdir -p build
+          tectonic -o build example.tex
 
       - name: Upload article PDF
-        if: always() && steps.fonts.outcome == 'success' && hashFiles('build/main.pdf') != ''
+        if: always() && steps.fonts.outcome == 'success' && hashFiles('build/article.pdf') != ''
         uses: actions/upload-artifact@v7
         with:
-          path: build/main.pdf
+          path: build/article.pdf
+          archive: false
+
+      - name: Upload example PDF
+        if: always() && steps.fonts.outcome == 'success' && hashFiles('example/build/example.pdf') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          path: example/build/example.pdf
           archive: false

@@ -6,9 +6,11 @@
 
 - Репозиторий переведён на актуальную статью «Калибровка плоского зеркала
   и цветовая регистрация облаков точек в лидарно-визуальной системе»
-  (перенесена из `freeexotic/Scientific-Writing`): `main.tex` + `sections/`
-  + `references.tex`. Прежний `article.tex` и каталог `example/` удалены.
-- GitHub Actions собирает `main.tex` (Windows + Tectonic + Times New Roman).
+  (перенесена из `freeexotic/Scientific-Writing`): `article.tex` + `sections/`
+  + `references.tex`. Восстановлен каталог `example/` с эталонной статьёй.
+- GitHub Actions собирает `article.tex` и `example/example.tex`
+  (Windows + Tectonic + Times New Roman).
+- Исправлены оформление диапазонов ссылок, нумерация таблиц и замечания к тексту.
 
 ## Шаблон (история, оставлена для справки)
 

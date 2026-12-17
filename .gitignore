@@ -23,9 +23,12 @@
 
 # Собранный PDF (собирается в Actions и хранится в артефактах)
 main.pdf
+/article.pdf
+/example/example.pdf
 
 # Выход сборки
 /build/
+/example/build/
 
 # OS / editor
 .DS_Store

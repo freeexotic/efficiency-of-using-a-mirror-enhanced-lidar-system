@@ -4,8 +4,15 @@
 \renewcommand{\dbltopfraction}{0.95}
 \renewcommand{\topfraction}{0.95}
 \renewcommand{\textfraction}{0.05}
-% Рубрика проверки требует арабскую нумерацию таблиц.
-\renewcommand{\thetable}{\arabic{table}}
+% Диапазоны из двух последовательных ссылок с номерами из библиографии.
+\makeatletter
+\newcommand{\citerange}[2]{%
+  \begingroup
+  \renewcommand{\@cite}[2]{##1}%
+  [\cite{#1}-\cite{#2}]%
+  \endgroup
+}
+\makeatother
 
 \grnti{28.23.15}
 \asjc{1707, 2207}
@@ -15,16 +22,13 @@
 облаков точек в лидарно-визуальной системе}
 
 \newcommand{\misisaffiliation}{Кафедра инженерной кибернетики НИТУ «МИСиС»}
-\misisauthor{\href{https://orcid.org/0009-0009-4873-674X}{М.~Р.~Вишневский}}{\misisaffiliation}{Москва, Россия}{m1803104@edu.misis.ru}
 \misisauthor{П.~С.~Федулов}{\misisaffiliation}{Москва, Россия}{m2308242@edu.misis.ru}
 \misisauthor{В.~В.~Силаев}{\misisaffiliation}{Москва, Россия}{vs.silaev@yandex.ru}
-\misisauthor{Е.~А.~Арепьев}{\misisaffiliation}{Москва, Россия}{m2417085@edu.misis.ru}
-\misisauthor{\href{https://orcid.org/0000-0002-7235-4823}{И.~Ю.~Фёдоров}}{\misisaffiliation}{Москва, Россия}{i\_fedorov@bk.ru}
 
 \setabstract{%
   В работе реализованы калибровка плоскости зеркала и цветовая
   регистрация облаков точек для стационарной установки с лидаром
-  Velodyne VLP-16, вертикальным зеркалом и USB-камерой.
+  Velodyne VLP-16, вертикальным зеркалом и камерой с интерфейсом USB.
   Координаты зеркальных измерений
   восстанавливаются отражением относительно текущей плоскости.
   Параметры плоскости уточняются по результатам совмещения прямого
