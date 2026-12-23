@@ -23,11 +23,6 @@
 
 \newcommand{\repositoryurl}{https://github.com/freeexotic/efficiency-of-using-a-mirror-enhanced-lidar-system}
 
-% Меняем заголовок только для этой статьи, сохраняя оформление списка.
-\patchcmd{\thebibliography}{\scshape\MakeUppercase{\refname}}%
-  {\refname}{}%
-  {\PackageError{article}{Cannot update bibliography heading}{}}
-
 \newcommand{\misisaffiliation}{Кафедра инженерной кибернетики НИТУ «МИСиС»}
 \misisauthor{П.~С.~Федулов}{\misisaffiliation}{Москва, Россия}{m2308242@edu.misis.ru}
 \misisauthor{В.~В.~Силаев}{\misisaffiliation}{Москва, Россия}{vs.silaev@yandex.ru}
@@ -67,7 +62,7 @@
 
 Исследование выполнено при поддержке кафедры инженерной кибернетики НИТУ «МИСиС».
 
-{\renewcommand{\refname}{Список литературы}%
+{\renewcommand{\refname}{ЛИТЕРАТУРА}%
  \interlinepenalty=10000\relax
  \input{references}}
 
